@@ -20,7 +20,7 @@ html,body{height:100%;overflow:hidden;font-family:Tahoma,"MS Sans Serif",Geneva,
 cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='24' viewBox='0 0 20 24'><polygon points='2,2 2,20 6,16 9,22 12,21 9,15 15,15' fill='white' stroke='black' stroke-width='1.2' stroke-linejoin='round'/></svg>") 2 2,default;}
 
 /* ===== DESKTOP ===== */
-.desktop{position:fixed;inset:0 0 30px 0;background:url('assets/wallpaper.jpg') center/cover no-repeat #3a6b9e;overflow:hidden;}
+.desktop{position:fixed;inset:0 0 30px 0;background:url('assets/wallpaper-vineyard.jpg') center/cover no-repeat #2f7ad0;overflow:hidden;}
 
 /* ===== DESKTOP ICONS ===== */
 .icons{position:absolute;top:12px;left:10px;display:flex;flex-direction:column;gap:4px;}
@@ -28,7 +28,7 @@ cursor:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' widt
 .dicon:hover{background:rgba(49,106,197,0.3);border-color:rgba(255,255,255,0.5);}
 .dicon.sel{background:rgba(49,106,197,0.5);border-color:rgba(255,255,255,0.7);}
 .dicon img{width:48px;height:48px;image-rendering:pixelated;margin-bottom:3px;filter:drop-shadow(1px 2px 3px rgba(0,0,0,0.5));pointer-events:none;}
-.dicon span{font-size:11px;color:#fff;text-shadow:1px 1px 2px #000,0 0 4px #000;line-height:1.2;pointer-events:none;}
+.dicon span{font-size:11px;color:#fff;text-shadow:1px 1px 2px #000,-1px -1px 2px #000,1px -1px 2px #000,-1px 1px 2px #000,0 0 5px #000,0 0 8px rgba(0,0,0,0.9);line-height:1.2;pointer-events:none;}
 
 /* ===== BROWSER WINDOW ===== */
 .browser{position:fixed;left:50%;top:calc(50% - 15px);transform:translate(-50%,-50%);display:flex;flex-direction:column;background:#fff;border:2px solid #0a246a;border-top-color:#1040a0;box-shadow:3px 3px 6px rgba(0,0,0,0.4);min-width:400px;min-height:300px;max-height:calc(100vh - 60px);z-index:100;}
