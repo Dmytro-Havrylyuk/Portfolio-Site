@@ -727,10 +727,6 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
 .browser:not(.win-active) .tb-btns,.dialog:not(.win-active) .tb-btns{filter:saturate(.35) brightness(1.08);opacity:.85;}
 
 /* ===== Tray volume button ===== */
-.tray-vol{background:none;border:0;padding:0 4px;height:100%;display:flex;align-items:center;cursor:pointer;margin:0 -4px;}
-.tray-vol:hover{background:rgba(255,255,255,.2);}
-.tray-vol:focus-visible{outline:1px dotted #fff;outline-offset:-3px;}
-.tray-vol img{display:block;}
 
 /* ===== Desktop right-click menu ===== */
 .ctx-menu{position:fixed;display:none;z-index:1000;min-width:176px;background:#fff;border:1px solid #aca899;box-shadow:2px 2px 3px rgba(0,0,0,.35);padding:2px;font:11px Tahoma,"Segoe UI",sans-serif;color:#000;}
@@ -1332,7 +1328,7 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
   </div>
   <div class="systray">
     <img src="tray-shield.png" width="16" height="16" style="image-rendering:auto;" alt="">
-    <button type="button" class="tray-vol" id="volBtn" aria-pressed="false" aria-label="Volume off, click to turn on" title="Volume: off (click to turn on)"><img src="tray-audio-muted.png" width="16" height="16" style="image-rendering:auto;" alt=""></button>
+    <img src="tray-audio.png" width="16" height="16" style="image-rendering:auto;" alt="">
     <span id="clock">--:--</span>
   </div>
 </div>
@@ -3425,48 +3421,6 @@ window.closeSolitaire=closeSolitaire;
     },true);
   });
 
-  /* ---------- Click sound (synthesized, off by default) ---------- */
-  var soundOn=false, actx=null, noiseBuf=null;
-  function ensureCtx(){
-    if(!actx){
-      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return null;
-      actx=new AC();
-      var len=Math.floor(actx.sampleRate*0.03);
-      noiseBuf=actx.createBuffer(1,len,actx.sampleRate);
-      var d=noiseBuf.getChannelData(0); for(var i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
-    }
-    if(actx.state==='suspended') actx.resume();
-    return actx;
-  }
-  function playClick(){
-    if(!soundOn || document.hidden) return;
-    var c=ensureCtx(); if(!c) return; var t=c.currentTime;
-    var n=c.createBufferSource(); n.buffer=noiseBuf;
-    var hp=c.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=2200;
-    var ng=c.createGain(); ng.gain.setValueAtTime(0.2,t); ng.gain.exponentialRampToValueAtTime(0.001,t+0.03);
-    n.connect(hp); hp.connect(ng); ng.connect(c.destination); n.start(t);
-    var o=c.createOscillator(); o.type='triangle';
-    o.frequency.setValueAtTime(1500,t); o.frequency.exponentialRampToValueAtTime(520,t+0.045);
-    var og=c.createGain(); og.gain.setValueAtTime(0.0001,t);
-    og.gain.exponentialRampToValueAtTime(0.11,t+0.003); og.gain.exponentialRampToValueAtTime(0.0001,t+0.055);
-    o.connect(og); og.connect(c.destination); o.start(t); o.stop(t+0.06);
-  }
-  var vol=$('volBtn');
-  function setSound(on){
-    soundOn=on;
-    vol.querySelector('img').src=on?'tray-audio.png':'tray-audio-muted.png';
-    vol.setAttribute('aria-pressed',String(on));
-    vol.setAttribute('aria-label',on?'Volume on, click to mute':'Volume off, click to turn on');
-    vol.title=on?'Volume: on (click to mute)':'Volume: off (click to turn on)';
-    if(on){ ensureCtx(); playClick(); }
-  }
-  vol.addEventListener('click',function(e){ e.stopPropagation(); setSound(!soundOn); });
-  document.addEventListener('click',function(e){
-    if(!soundOn) return;
-    var t=e.target; if(!t.closest || t.closest('#volBtn,[data-nosound]')) return;
-    if(t.closest('a,button,[onclick],[role="button"],[role="menuitem"],.dicon,.tbtn,.task,.start-btn,.affan-tab,.dp-item')) playClick();
-  },true);
-
   /* ---------- Desktop right-click menu ---------- */
   var desk=$('desktop'), ctx=$('ctxMenu'), shownAt=0;
   function emptyDesk(t){ return t===desk || t===desk.querySelector('.icons'); }
@@ -3585,7 +3539,7 @@ window.closeSolitaire=closeSolitaire;
     sys.appendChild(a); msnLog.appendChild(sys); msnLog.scrollTop=msnLog.scrollHeight;
     var l=document.createElement('a');
     l.href='mailto:'+TO+'?subject='+encodeURIComponent('Hello from your portfolio')+'&body='+encodeURIComponent(text);
-    l.setAttribute('data-nosound','1'); l.style.display='none';
+    l.style.display='none';
     document.body.appendChild(l); l.click(); document.body.removeChild(l);
   }
   var sendBtn=$('msnSend');
