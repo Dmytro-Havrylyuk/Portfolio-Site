@@ -583,7 +583,7 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
 /* ===== MOBILE RESPONSIVE ===== */
 @media (max-width: 768px) {
   /* === BROWSER WINDOW === */
-  .browser{position:fixed !important;left:0 !important;top:0 !important;transform:none !important;width:100% !important;height:calc(100% - 30px) !important;min-width:0 !important;min-height:0 !important;box-shadow:none !important;border-left:none !important;border-right:none !important;border-top:none !important;border-radius:0 !important;resize:none !important;}
+  .browser{position:fixed !important;left:0 !important;top:0 !important;transform:none !important;width:100% !important;height:calc(100% - 30px) !important;min-width:0 !important;min-height:0 !important;max-height:none !important;box-shadow:none !important;border-left:none !important;border-right:none !important;border-top:none !important;border-radius:0 !important;resize:none !important;}
   #browserTitle{cursor:default !important;}
   #browserTitleText{font-size:10px !important;}
 
@@ -667,13 +667,19 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
   /* === TASKBAR — hide window buttons (irrelevant on mobile) === */
   .taskbar-tasks{display:none !important;}
 
-  /* === DESKTOP ICONS === */
-  .icons{display:none !important;}
+  /* === DESKTOP ICONS === shown as a 3-column grid; one tap opens (no double-click on touch) */
+  .icons{display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:14px 6px !important;top:24px !important;left:16px !important;right:16px !important;}
+  .dicon{width:auto !important;padding:8px 4px !important;}
+  .dicon span{font-size:12px !important;}
+  /* Recycle Bin dialog: centered on the phone instead of starting 200px from the left edge */
+  #dialog{left:50% !important;top:50% !important;transform:translate(-50%,-50%) !important;width:calc(100vw - 32px) !important;max-width:320px !important;}
 
   /* === MOBILE NOTICE === */
   body:not(.notice-dismissed) #mobileNotice{display:flex !important;}
   body:not(.notice-dismissed) .browser{top:32px !important;height:calc(100% - 62px) !important;}
 }
+.mob-only{display:none;}
+@media (max-width:768px){.desk-only{display:none;}.mob-only{display:inline;}}
 /* Mobile notice banner — hidden on desktop by default */
 #mobileNotice{display:none;position:fixed;top:0;left:0;right:0;height:32px;z-index:200;
   background:linear-gradient(180deg,#fff8c4,#fde98a);border-bottom:1px solid #c9a82e;
@@ -720,7 +726,7 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
 <div id="mobileNotice">
   <span class="mn-icon">i</span>
   <span class="mn-text"><strong>Best on desktop.</strong> Open this on a computer for the full XP experience.</span>
-  <button class="mn-close" onclick="document.body.classList.add('notice-dismissed');" aria-label="Close">×</button>
+  <button class="mn-close" onclick="document.body.classList.add('notice-dismissed');fixMobileBrowser();" aria-label="Close">×</button>
 </div>
 
 <div class="desktop" id="desktop">
@@ -810,7 +816,7 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
           <div style="font-size:15px;font-weight:bold;color:#000;margin-bottom:14px;line-height:1.3;">Microsoft Copilot</div>
           <p style="font-size:11px;line-height:1.7;color:#333;margin-bottom:10px;">This case study explores why students default to consumer AI tools even when Microsoft Copilot is licensed across universities, and how Copilot can evolve from a disposable semester tool into a verified career asset.</p>
           <p style="font-size:11px;line-height:1.7;color:#333;margin-bottom:16px;">I approached this as a product and GTM exercise through a lifecycle product lens. The result is a workflow that embeds Copilot into SharePoint course hubs, quietly builds a verified Academic Graph, and converts that record into a portable Career Passport at graduation, all within enterprise constraints like Entra ID security, institutional access, and student privacy. The output is a full strategic deck with prototyped student and faculty flows.</p>
-          <p style="font-size:10px;color:#888;font-style:italic;margin-bottom:14px;">&#128077; The previews on the right show a glimpse, click below to explore the full case study!</p>
+          <p style="font-size:10px;color:#888;font-style:italic;margin-bottom:14px;">&#128077; <span class="desk-only">The previews on the right show a glimpse, click below to explore the full case study!</span><span class="mob-only">The previews below show a glimpse, tap the button above to explore the full case study!</span></p>
           <button class="above-banner-btn" onclick="window.open('https://drive.google.com/file/d/1jWMv9TsEbMbSI-uxxvRZp8mFq4S7n2sS/view?usp=sharing','_blank')" style="font-size:11px;padding:4px 12px;">View in new tab &#8594;</button>
         </div>
         <!-- Right: 2 page previews -->
@@ -831,7 +837,7 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
           <div style="font-size:15px;font-weight:bold;color:#000;margin-bottom:14px;line-height:1.3;">AMD vs NVIDIA</div>
           <p style="font-size:11px;line-height:1.7;color:#333;margin-bottom:10px;">This analysis started with a personal question: I&#39;ve been playing games on PC for years, my own card is an RTX 3060, and GeForce was the first brand I heard about when I got into building. AMD is the only real competitor to NVIDIA in the discrete GPU space, so I wanted to understand why NVIDIA held such overwhelming dominance and why AMD couldn&#39;t replicate it despite often shipping competitive hardware at better prices.</p>
           <p style="font-size:11px;line-height:1.7;color:#333;margin-bottom:16px;">I approached this through a product marketing lens, pulling from market share data, community sentiment, and ecosystem comparisons. The result is a strategic deck that diagnoses AMD&#39;s brand, supply, and software disadvantages, then proposes concrete positioning shifts, partnership moves, and audience specific recommendations to close the perception gap.</p>
-          <p style="font-size:10px;color:#888;font-style:italic;margin-bottom:14px;">&#128077; The previews on the right show a glimpse, click below to explore the full analysis!</p>
+          <p style="font-size:10px;color:#888;font-style:italic;margin-bottom:14px;">&#128077; <span class="desk-only">The previews on the right show a glimpse, click below to explore the full analysis!</span><span class="mob-only">The previews below show a glimpse, tap the button above to explore the full analysis!</span></p>
           <button class="above-banner-btn" onclick="window.open('https://drive.google.com/file/d/1APs-JcgeFwzOi4Y7mSjSft0DLNHMR9Dq/view?usp=sharing','_blank')" style="font-size:11px;padding:4px 12px;">View in new tab &#8594;</button>
         </div>
         <!-- Right: placeholder previews -->
@@ -1409,12 +1415,17 @@ function fixMobileBrowser(){
   var b=document.getElementById('browser');
   b.style.setProperty('position','fixed','important');
   b.style.setProperty('left','0','important');
-  b.style.setProperty('top','0','important');
+  var n=document.getElementById('mobileNotice');
+  var off=(n&&getComputedStyle(n).display!=='none')?n.offsetHeight:0;
+  var area=document.getElementById('desktop').getBoundingClientRect().height;
+  b.style.removeProperty('bottom');
+  b.style.setProperty('top',off+'px','important');
   b.style.setProperty('transform','none','important');
   b.style.setProperty('width','100%','important');
-  b.style.setProperty('height','calc(100% - 30px)','important');
+  b.style.setProperty('height',(area-off)+'px','important');
   b.style.setProperty('min-width','0','important');
   b.style.setProperty('min-height','0','important');
+  b.style.setProperty('max-height','none','important');
   b.style.setProperty('border-radius','0','important');
   b.style.setProperty('box-shadow','none','important');
 }
@@ -1736,6 +1747,18 @@ function selectIcon(el){
   document.querySelectorAll('.dicon').forEach(function(d){d.classList.remove('sel');});
   if(el) el.classList.add('sel');
 }
+function showBrowserWindow(){
+  var b=document.getElementById('browser'); b.style.display='flex';
+  var bt=document.getElementById('browserTask'); if(bt) bt.style.display='flex';
+  if(typeof fixMobileBrowser==='function') fixMobileBrowser();
+}
+document.querySelectorAll('.dicon').forEach(function(d){
+  d.addEventListener('click',function(){
+    if(window.innerWidth>768) return;
+    if(d.id==='ic-ie'){ showBrowserWindow(); return; }
+    if(typeof d.ondblclick==='function') d.ondblclick();
+  });
+});
 document.getElementById('desktop').addEventListener('click',function(e){
   if(e.target===this||e.target===document.querySelector('.icons')||e.target.classList.contains('desktop'))
     document.querySelectorAll('.dicon').forEach(function(d){d.classList.remove('sel');});
