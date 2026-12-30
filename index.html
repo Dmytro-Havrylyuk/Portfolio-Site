@@ -745,7 +745,7 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
 .dp-screen{height:98px;border:7px solid #4a4a52;border-bottom-width:9px;border-radius:5px;background:#3a6ea5 center/cover no-repeat;box-shadow:inset 0 0 0 1px #111;}
 .dp-stand{width:46px;height:8px;margin:0 auto;background:linear-gradient(180deg,#9a9a9a,#6d6d6d);border-radius:0 0 3px 3px;}
 .dp-label{margin:6px 0 3px;}
-.dp-list{border:1px solid #7f9db9;background:#fff;height:52px;overflow:auto;}
+.dp-list{border:1px solid #7f9db9;background:#fff;height:64px;overflow:auto;}
 .dp-item{padding:2px 6px;cursor:default;}
 .dp-item.sel{background:#316ac5;color:#fff;}
 .dp-info{margin-top:8px;color:#444;line-height:1.5;}
@@ -1201,6 +1201,7 @@ border-radius:0;padding:4px 16px;font-size:12px;font-family:Tahoma,sans-serif;cu
       <div class="dp-label">Background:</div>
       <div class="dp-list" id="dpList">
         <div class="dp-item sel" data-bg="vineyard">Vineyard (golden hour)</div>
+        <div class="dp-item" data-bg="bliss">Bliss (classic green hills)</div>
         <div class="dp-item" data-bg="none">(None)</div>
       </div>
       <div class="dp-info" id="dpInfo"></div>
@@ -3373,8 +3374,9 @@ window.closeSolitaire=closeSolitaire;
 
   /* ---------- Display Properties ---------- */
   var dp=$('dispProps'), dpScreen=$('dpScreen'), dpPick='vineyard', dpApplied='vineyard';
+  var DP_IMG={vineyard:'assets/wallpaper-golden-hour.jpg', bliss:'assets/wallpaper-bliss.jpg'};
   function dpPreview(){
-    dpScreen.style.backgroundImage = dpPick==='none' ? 'none' : "url('assets/wallpaper-golden-hour.jpg')";
+    dpScreen.style.backgroundImage = DP_IMG[dpPick] ? "url('"+DP_IMG[dpPick]+"')" : 'none';
     $('dpList').querySelectorAll('.dp-item').forEach(function(i){ i.classList.toggle('sel',i.getAttribute('data-bg')===dpPick); });
   }
   $('dpList').addEventListener('click',function(e){
@@ -3390,7 +3392,8 @@ window.closeSolitaire=closeSolitaire;
   window.dpApply=function(){
     dpApplied=dpPick;
     if(dpApplied==='none'){ desk.style.backgroundImage='none'; desk.style.backgroundColor='#3a6ea5'; }
-    else { desk.style.backgroundImage=''; desk.style.backgroundColor=''; }
+    else if(dpApplied==='vineyard'){ desk.style.backgroundImage=''; desk.style.backgroundColor=''; }
+    else { desk.style.backgroundImage="url('"+DP_IMG[dpApplied]+"')"; desk.style.backgroundColor=''; }
   };
 
 })();
